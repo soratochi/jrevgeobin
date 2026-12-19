@@ -1,0 +1,31 @@
+{
+  "builds": [
+    "data/phase-g/abr-GVgHIC/national",
+    "data/phase-g/abr-KOtdpZ/national"
+  ],
+  "results": [
+    {
+      "audit.json": "e830d179a22233c70a1c40af8a9c1a4a65951314abdffd0fd0698de1405adc3b",
+      "audit.md": "ebabebaec1932b89f8ae584a4c88916affdb819eca59d918364b8a6f27131452",
+      "jrev.bin": "326594b6ab33e99bc1e968f570b5b68e6dd87726d6990904d4017f42020c7cf5",
+      "jrev.bin.br": "ab7d08d44e32bc777419ea0aa248695e51efd69638890f94ae37b0e3fe97930d",
+      "manifest.json": "180eaf45b298e8b67e94ffdf76b23539d336c4ea3564364bcb2fd39544c201f9",
+      "missing-slots.json": "4d6fcd45544142a73be2ae53c96e984d08bcb926dc37d691963da49cd5da5e1b"
+    },
+    {
+      "audit.json": "e830d179a22233c70a1c40af8a9c1a4a65951314abdffd0fd0698de1405adc3b",
+      "audit.md": "ebabebaec1932b89f8ae584a4c88916affdb819eca59d918364b8a6f27131452",
+      "jrev.bin": "326594b6ab33e99bc1e968f570b5b68e6dd87726d6990904d4017f42020c7cf5",
+      "jrev.bin.br": "ab7d08d44e32bc777419ea0aa248695e51efd69638890f94ae37b0e3fe97930d",
+      "manifest.json": "180eaf45b298e8b67e94ffdf76b23539d336c4ea3564364bcb2fd39544c201f9",
+      "missing-slots.json": "4d6fcd45544142a73be2ae53c96e984d08bcb926dc37d691963da49cd5da5e1b"
+    }
+  ],
+  "node": "v22.14.0",
+  "os": "win32",
+  "arch": "x64",
+  "phaseCMatch": true,
+  "sourcesMatch": true,
+  "config": "f6a5bd71ac368ac68dedcf719e24710bf95890e804ee2eb6a8d0363ba8ae2f11",
+  "approvedCollisions": "9a7874303bb2f1562dec309423e3fded83ee6807defa3ec5f4952bdf2a4c3058"
+}

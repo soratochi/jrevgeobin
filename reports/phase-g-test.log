@@ -1,0 +1,302 @@
+
+> @soratochi/jrevgeobin@0.1.0 test
+> npm run build:dev && node --test .dev/test/*.test.js
+
+
+> @soratochi/jrevgeobin@0.1.0 build:dev
+> tsc
+
+TAP version 13
+# Subtest: column order, 7th decimal on either axis, count a row only once
+ok 1 - column order, 7th decimal on either axis, count a row only once
+  ---
+  duration_ms: 56.5159
+  ...
+# Subtest: gzip integrated, Japanese headers, missing SRID, missing points and equal coordinates
+ok 2 - gzip integrated, Japanese headers, missing SRID, missing points and equal coordinates
+  ---
+  duration_ms: 36.491
+  ...
+# Subtest: zero-id municipality rows stay out of PT
+ok 3 - zero-id municipality rows stay out of PT
+  ---
+  duration_ms: 25.9592
+  ...
+# Subtest: unsafe IDs, damaged headers, bad coordinates and conflicting adapters fail closed
+ok 4 - unsafe IDs, damaged headers, bad coordinates and conflicting adapters fail closed
+  ---
+  duration_ms: 130.4695
+  ...
+# Subtest: manifest hashes, JST, national guard and isolated output
+ok 5 - manifest hashes, JST, national guard and isolated output
+  ---
+  duration_ms: 130.4841
+  ...
+# Subtest: GRS80, rounding, safe integer, pruning
+ok 6 - GRS80, rounding, safe integer, pruning
+  ---
+  duration_ms: 3.5741
+  ...
+# Subtest: 17th competitor oaza
+ok 7 - 17th competitor oaza
+  ---
+  duration_ms: 10.7613
+  ...
+# Subtest: 17th competitor ward
+ok 8 - 17th competitor ward
+  ---
+  duration_ms: 2.9224
+  ...
+# Subtest: 17th competitor muni
+ok 9 - 17th competitor muni
+  ---
+  duration_ms: 2.7903
+  ...
+# Subtest: 17th competitor pref
+ok 10 - 17th competitor pref
+  ---
+  duration_ms: 6.4417
+  ...
+# Subtest: 17th competitor none
+ok 11 - 17th competitor none
+  ---
+  duration_ms: 2.7114
+  ...
+# Subtest: true outside, exact upper edge, radius and margin
+ok 12 - true outside, exact upper edge, radius and margin
+  ---
+  duration_ms: 12.8072
+  ...
+# Subtest: unaligned length
+ok 13 - unaligned length
+  ---
+  duration_ms: 3.7907
+  ...
+# Subtest: section count overflow
+ok 14 - section count overflow
+  ---
+  duration_ms: 0.4931
+  ...
+# Subtest: length overflow
+ok 15 - length overflow
+  ---
+  duration_ms: 0.8223
+  ...
+# Subtest: offset overflow
+ok 16 - offset overflow
+  ---
+  duration_ms: 0.4796
+  ...
+# Subtest: overflow
+ok 17 - overflow
+  ---
+  duration_ms: 0.5023
+  ...
+# Subtest: overlap
+ok 18 - overlap
+  ---
+  duration_ms: 1.4015
+  ...
+# Subtest: duplicate logical id
+ok 19 - duplicate logical id
+  ---
+  duration_ms: 0.4189
+  ...
+# Subtest: unknown required
+ok 20 - unknown required
+  ---
+  duration_ms: 0.2861
+  ...
+# Subtest: base
+ok 21 - base
+  ---
+  duration_ms: 2.6155
+  ...
+# Subtest: csr
+ok 22 - csr
+  ---
+  duration_ms: 1.4806
+  ...
+# Subtest: latitude
+ok 23 - latitude
+  ---
+  duration_ms: 1.6669
+  ...
+# Subtest: longitude
+ok 24 - longitude
+  ---
+  duration_ms: 1.6364
+  ...
+# Subtest: unsorted
+ok 25 - unsorted
+  ---
+  duration_ms: 0.878
+  ...
+# Subtest: town index
+ok 26 - town index
+  ---
+  duration_ms: 1.1418
+  ...
+# Subtest: suffix
+ok 27 - suffix
+  ---
+  duration_ms: 0.6392
+  ...
+# Subtest: pref
+ok 28 - pref
+  ---
+  duration_ms: 0.4903
+  ...
+# Subtest: parent
+ok 29 - parent
+  ---
+  duration_ms: 0.5384
+  ...
+# Subtest: zero MUNI name
+ok 30 - zero MUNI name
+  ---
+  duration_ms: 0.5062
+  ...
+# Subtest: zero OAZA name
+ok 31 - zero OAZA name
+  ---
+  duration_ms: 0.6376
+  ...
+# Subtest: span
+ok 32 - span
+  ---
+  duration_ms: 0.5579
+  ...
+# Subtest: flags
+ok 33 - flags
+  ---
+  duration_ms: 0.3416
+  ...
+# Subtest: point flags
+ok 34 - point flags
+  ---
+  duration_ms: 0.7213
+  ...
+# Subtest: MBR
+ok 35 - MBR
+  ---
+  duration_ms: 0.6752
+  ...
+# Subtest: optional checksum
+ok 36 - optional checksum
+  ---
+  duration_ms: 1.9115
+  ...
+# Subtest: partial aligned and odd Buffer views
+ok 37 - partial aligned and odd Buffer views
+  ---
+  duration_ms: 2.1144
+  ...
+# Subtest: geographic limits and signed zero
+ok 38 - geographic limits and signed zero
+  ---
+  duration_ms: 8.3339
+  ...
+# Subtest: decreasing CSR starts
+ok 39 - decreasing CSR starts
+  ---
+  duration_ms: 2.2811
+  ...
+# Subtest: decreasing block offsets
+ok 40 - decreasing block offsets
+  ---
+  duration_ms: 1.7742
+  ...
+# random13
+# random26
+# sea
+# rep
+# boundary
+# urban
+# island
+# midpoint
+# duplicate
+# invalid
+# synthetic
+# oracle {"counts":{"random13":5000,"random26":5000,"sea":2000,"rep":111726,"boundary":6000,"urban":6000,"island":3500,"midpoint":105379,"duplicate":8,"invalid":100,"synthetic":200},"status":{"out_of_range":528805,"nearest_unverified":1964274,"ambiguous":1436802,"out_of_bounds":20259,"invalid_input":2548},"queries":3952688,"invalidOptions":32,"ward":1042575,"parent":80913,"falseConfirmed":0,"mismatches":0}
+# Subtest: all oracle workloads on both APIs
+ok 41 - all oracle workloads on both APIs
+  ---
+  duration_ms: 92576.6608
+  ...
+# Subtest: gridSpecId 1: both LE arrays and every latitude band
+ok 42 - gridSpecId 1: both LE arrays and every latitude band
+  ---
+  duration_ms: 21.704
+  ...
+# Subtest: national 20261212 writer matches the independent Phase A binary fingerprint
+ok 43 - national 20261212 writer matches the independent Phase A binary fingerprint
+  ---
+  duration_ms: 841.2704
+  ...
+# Subtest: optional sections may be skipped only after range, ID and required-column checks
+ok 44 - optional sections may be skipped only after range, ID and required-column checks
+  ---
+  duration_ms: 2.3201
+  ...
+# Subtest: compatible minor, incompatible major and strict writer revision
+ok 45 - compatible minor, incompatible major and strict writer revision
+  ---
+  duration_ms: 1.159
+  ...
+# Subtest: ABR-only, valid Gregorian date and real address slots
+ok 46 - ABR-only, valid Gregorian date and real address slots
+  ---
+  duration_ms: 1.8064
+  ...
+# Subtest: entry point and returned object hide internal APIs
+ok 47 - entry point and returned object hide internal APIs
+  ---
+  duration_ms: 14.3589
+  ...
+# Subtest: lookupInto overwrites all 16 fields even after ambiguity, miss and invalid input
+ok 48 - lookupInto overwrites all 16 fields even after ambiguity, miss and invalid input
+  ---
+  duration_ms: 4.2584
+  ...
+# Subtest: wrong input and short partial views cannot borrow bytes from the backing buffer
+ok 49 - wrong input and short partial views cannot borrow bytes from the backing buffer
+  ---
+  duration_ms: 2.7506
+  ...
+# Subtest: 50km margin: outsider after 4096 ties affects promotion only inside both thresholds
+ok 50 - 50km margin: outsider after 4096 ties affects promotion only inside both thresholds
+  ---
+  duration_ms: 100.7326
+  ...
+# Subtest: a late closer point invalidates an early cross-prefecture tie
+ok 51 - a late closer point invalidates an early cross-prefecture tie
+  ---
+  duration_ms: 6.9385
+  ...
+# Subtest: accept a genuine foreign ArrayBuffer but reject a spoofed brand
+ok 52 - accept a genuine foreign ArrayBuffer but reject a spoofed brand
+  ---
+  duration_ms: 6.7731
+  ...
+# Subtest: smoke
+    # Subtest: runs under Node.js 22+ with ESM
+    ok 1 - runs under Node.js 22+ with ESM
+      ---
+      duration_ms: 1.8791
+      ...
+    1..1
+ok 53 - smoke
+  ---
+  duration_ms: 3.68
+  type: 'suite'
+  ...
+1..53
+# tests 53
+# suites 1
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92869.1378

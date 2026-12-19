@@ -1,0 +1,393 @@
+{
+  "publisher": "デジタル庁 アドレス・ベース・レジストリ",
+  "catalog": "https://dataset.address-br.digital.go.jp/",
+  "terms": "https://www.digital.go.jp/policies/base_registry_address_tos",
+  "fetchedAt": "2026-12-16T03:36:34.330Z",
+  "dataDate": 20261212,
+  "files": [
+    {
+      "file": "mt_town_all.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town/mt_town_all.csv.zip",
+      "lastModified": "Fri, 11 Dec 2026 15:40:48 GMT",
+      "etag": "\"2dac85563ae1903b9fd30db7e9749807\"",
+      "bytes": 11546170,
+      "sha256": "17ca4f946a70c2c0c8c337cc8d3a2e344aac99a35163ce21bf9b426bc540a58f"
+    },
+    {
+      "file": "mt_town_pos_pref01.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref01.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:04:50 GMT",
+      "etag": "\"42cccc323b40175e739ecad79c5bb8fe\"",
+      "bytes": 405686,
+      "sha256": "8fe439a4c7145d653cd6e7edf5fe80dc8583136fdcfe9bb71c54d54e8c6b7473"
+    },
+    {
+      "file": "mt_town_pos_pref02.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref02.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:12:33 GMT",
+      "etag": "\"698dce9071bbc5caf69e1e86c14f541f\"",
+      "bytes": 74335,
+      "sha256": "bfdddfa4301558a396805a3233a846e600203bba102aed38a866cf0229204050"
+    },
+    {
+      "file": "mt_town_pos_pref03.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref03.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:13:45 GMT",
+      "etag": "\"35113b7f1f4797851ecb911f97028375\"",
+      "bytes": 108942,
+      "sha256": "331a9c179060f9fdab258fdd14a803a9ae46fd6cd6fec985e464b87df7aeea1f"
+    },
+    {
+      "file": "mt_town_pos_pref04.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref04.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:15:02 GMT",
+      "etag": "\"edee4fb124751a5354a5aa533a7d01dd\"",
+      "bytes": 125493,
+      "sha256": "09a1da2d9d5c2550daf013860253202f08d552a3e03a72bbc32ed5a22e9f91f8"
+    },
+    {
+      "file": "mt_town_pos_pref05.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref05.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:16:51 GMT",
+      "etag": "\"ad36ea7c7a6d9e2a6a82f868d4144bc7\"",
+      "bytes": 74107,
+      "sha256": "a463b718b1d9c41730472685e1fb3a29d25506e9f027960c2c8c76c65b811515"
+    },
+    {
+      "file": "mt_town_pos_pref06.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref06.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:17:42 GMT",
+      "etag": "\"28e3ca4df51f3a50827c4867dc7561b8\"",
+      "bytes": 70633,
+      "sha256": "5550b4fe67152d5476f22bb27c4c3105e0195fedac325367d4b2b761b5c798f0"
+    },
+    {
+      "file": "mt_town_pos_pref07.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref07.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:19:15 GMT",
+      "etag": "\"ffb1d9d077886c5e94fc33b8960ad0cf\"",
+      "bytes": 158588,
+      "sha256": "7e1c08726751dbee1c1e2899f1e276e2633e436af86492ac7a4a992e608731c7"
+    },
+    {
+      "file": "mt_town_pos_pref08.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref08.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:20:26 GMT",
+      "etag": "\"99d9542ddc37bdd832a9d65f15d0b209\"",
+      "bytes": 107403,
+      "sha256": "1eae1f646cff77eb58df2cd4b93e53c0bde6208e32f399c21ceda14fe09edeca"
+    },
+    {
+      "file": "mt_town_pos_pref09.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref09.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:21:42 GMT",
+      "etag": "\"12660d48f5bdf513056d906d70f0150c\"",
+      "bytes": 70916,
+      "sha256": "ab7ec4479ba020e41adf26b58be31208390534bbaa103efb317ceaef98002789"
+    },
+    {
+      "file": "mt_town_pos_pref10.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref10.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:22:57 GMT",
+      "etag": "\"50807cd0da85a9b3077ca92665b29f0b\"",
+      "bytes": 55714,
+      "sha256": "832cf387c76115f9c13c14829c47584a4cfc968973f6450d0715eb33ea24d100"
+    },
+    {
+      "file": "mt_town_pos_pref11.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref11.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:23:47 GMT",
+      "etag": "\"6f2abf5900668b52c2b1c62f63198d97\"",
+      "bytes": 111586,
+      "sha256": "51065c3e86d57cd570af1bbfcd412b82e131a9bc95c8277a774b0c634c4513b5"
+    },
+    {
+      "file": "mt_town_pos_pref12.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref12.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:27:50 GMT",
+      "etag": "\"8311a87a82919569bc7acb8c916a9acc\"",
+      "bytes": 124662,
+      "sha256": "da84dd70f0d4028a54f9fb1d43595e270da99cae56535c84dc7f763f7c52f396"
+    },
+    {
+      "file": "mt_town_pos_pref13.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref13.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:30:04 GMT",
+      "etag": "\"6033214337948574fdfbec0f26f05585\"",
+      "bytes": 84132,
+      "sha256": "06c42c5a1beb3f2606c1816893fe7bc8efa7d5edf1a8c7a366e8a04bef87c0a8"
+    },
+    {
+      "file": "mt_town_pos_pref14.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref14.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:38:00 GMT",
+      "etag": "\"a931acc14c9e01f9c01f060ee176f838\"",
+      "bytes": 87036,
+      "sha256": "08747391383da727e5fcd5a39827ea0a69982157a3efd898ec48ffd378cc6964"
+    },
+    {
+      "file": "mt_town_pos_pref15.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref15.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:45:03 GMT",
+      "etag": "\"05814d986819606e701a0c0586c84bd7\"",
+      "bytes": 126853,
+      "sha256": "6ae6f9e678b0c15db5a8f4e6431a334f3ad5d2692d64418f4954771975127d10"
+    },
+    {
+      "file": "mt_town_pos_pref16.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref16.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:48:43 GMT",
+      "etag": "\"3fd8b3c7b132174107c0e1364c648e10\"",
+      "bytes": 50796,
+      "sha256": "1a4963d0b69d524d85d9b2cc31b312a8a7984f98e5a13ad6bd1f3e385bb89890"
+    },
+    {
+      "file": "mt_town_pos_pref17.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref17.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:49:49 GMT",
+      "etag": "\"cf1fa242f3953987010ecf9b4b356448\"",
+      "bytes": 51997,
+      "sha256": "9f8d848c2e051323f1bd7a614d3b67198880f39c6f716cba550c9344b8ccbbb0"
+    },
+    {
+      "file": "mt_town_pos_pref18.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref18.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:50:50 GMT",
+      "etag": "\"6c2b67e4a1a604f72b0acc70e18c2acd\"",
+      "bytes": 42998,
+      "sha256": "d3a0a1779b9282926d3ec89f327b8f5bba4103a89f85a9583a457ed4d7c7ab5c"
+    },
+    {
+      "file": "mt_town_pos_pref19.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref19.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:51:51 GMT",
+      "etag": "\"658da0c4bbe7e379dc2fc034b33becd9\"",
+      "bytes": 31796,
+      "sha256": "a0b64ce6a7a663371beaa7e19e83d55a1278606cd406bd2e38e9b9c94af7a99e"
+    },
+    {
+      "file": "mt_town_pos_pref20.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref20.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:52:53 GMT",
+      "etag": "\"48bb1116964f61eb7754818be2eb981d\"",
+      "bytes": 90019,
+      "sha256": "784340e7bba1a1b7caef29899426688caddef6daef2804179852630d6f7c1c40"
+    },
+    {
+      "file": "mt_town_pos_pref21.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref21.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:54:09 GMT",
+      "etag": "\"cbea31c7bca3ae7c6283188df538c11a\"",
+      "bytes": 129218,
+      "sha256": "a8389aa210771ce2c8824e878e9c7987905ee4eb48001b64a01ec45f0b5d4685"
+    },
+    {
+      "file": "mt_town_pos_pref22.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref22.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:55:12 GMT",
+      "etag": "\"cb5ec6468c61c2b6f7fc7bbd9723ee19\"",
+      "bytes": 87072,
+      "sha256": "2dc4c1b8506e8d9c4bbad17ffd5706fbb42047d957d9249d752544607b2d0f24"
+    },
+    {
+      "file": "mt_town_pos_pref23.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref23.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:57:38 GMT",
+      "etag": "\"ee21d5b563d73768c8d8ce59e32608f1\"",
+      "bytes": 232004,
+      "sha256": "2f65e3e1869cd66b72a38107b792764d75da8311d942375e4adaecfa11eea219"
+    },
+    {
+      "file": "mt_town_pos_pref24.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref24.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 09:59:15 GMT",
+      "etag": "\"a054f874a7985da3581b231bf66bdbb2\"",
+      "bytes": 65860,
+      "sha256": "c2ed17458b0736508243f86b03f5c62e422397004adf4b5461a2b2a4b955e25b"
+    },
+    {
+      "file": "mt_town_pos_pref25.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref25.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:00:45 GMT",
+      "etag": "\"c1853e2dd43ce54d64e9d07bbf527050\"",
+      "bytes": 39486,
+      "sha256": "afcb035bb0ea9f41302664b0fe2d9978f7f2cb0a7e37a1cede144362ce13f702"
+    },
+    {
+      "file": "mt_town_pos_pref26.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref26.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:02:24 GMT",
+      "etag": "\"2fee4c05b5434418cf8a96cab336db16\"",
+      "bytes": 141049,
+      "sha256": "14a2afa5ccc603f84f1b445aa31719f901f470752f8f98db9ee36ab54ee6da0d"
+    },
+    {
+      "file": "mt_town_pos_pref27.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref27.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:03:07 GMT",
+      "etag": "\"2b11eb625aa107f1a81a3cdb1f4e100f\"",
+      "bytes": 126681,
+      "sha256": "793fb8e279db493ed1bff8f5119d14bfcfd01d41efed6f42e95c37e8d69ea3a3"
+    },
+    {
+      "file": "mt_town_pos_pref28.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref28.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:15:11 GMT",
+      "etag": "\"2404c012cf7f8b22db62ba2bb3b38cff\"",
+      "bytes": 146952,
+      "sha256": "97ba11fa0b3563b1394b7a1306f6965e22689fbc1c472d167747c913365b5b37"
+    },
+    {
+      "file": "mt_town_pos_pref29.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref29.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:20:30 GMT",
+      "etag": "\"41772fd38cc432fdfc17eab61ddbcfb2\"",
+      "bytes": 42919,
+      "sha256": "0b10cd9f75236989ca6f16688505d5f8d2af67877599e2d5378491d20a2345d7"
+    },
+    {
+      "file": "mt_town_pos_pref30.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref30.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:21:51 GMT",
+      "etag": "\"bcd3b68a5004d6f0ba1ec92b76d1a749\"",
+      "bytes": 46570,
+      "sha256": "ff96a746c5a9c05c516eda508d6e8bc0ba6b5d849c35431bee4d13b3a16868f8"
+    },
+    {
+      "file": "mt_town_pos_pref31.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref31.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:22:35 GMT",
+      "etag": "\"0fa9c41aa1df355531894d98421dfee8\"",
+      "bytes": 34800,
+      "sha256": "bfebc321dbf0aa4fe8873ec038366f53bf467d462bba3a83adaeb260e175e473"
+    },
+    {
+      "file": "mt_town_pos_pref32.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref32.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:23:18 GMT",
+      "etag": "\"d618b2089c302a4bbbfb4e31ad03e83a\"",
+      "bytes": 58628,
+      "sha256": "dbde7cc3638fe304032a8e29e1ba0e7d4bfbc21a63d209871b01f2df2dbf3cc5"
+    },
+    {
+      "file": "mt_town_pos_pref33.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref33.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:24:02 GMT",
+      "etag": "\"d981e4a5cd981b0279afeb57b1fa546a\"",
+      "bytes": 103557,
+      "sha256": "4e6b3c487405ac433c5fa368c11eb90634fd4e60ff6ef4fcc9d4793d9e278d82"
+    },
+    {
+      "file": "mt_town_pos_pref34.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref34.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:25:32 GMT",
+      "etag": "\"48eb1ce00787a29c5a9ccc12b29e5f8e\"",
+      "bytes": 107879,
+      "sha256": "8a66e24a6ac9f61ca8d18b1bd0cd80885b2694d013eec21a6e698abf21bf457f"
+    },
+    {
+      "file": "mt_town_pos_pref35.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref35.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:32:49 GMT",
+      "etag": "\"6b6ff162e2f381a03965c05d32902384\"",
+      "bytes": 83060,
+      "sha256": "570c00f04707d0b261e82ceaa0d0e702bc7c82d05cf2bf172de64c5c01d3d384"
+    },
+    {
+      "file": "mt_town_pos_pref36.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref36.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:35:43 GMT",
+      "etag": "\"58df5437bc7cc5252d1adb766d311c29\"",
+      "bytes": 44135,
+      "sha256": "c777b4911e2abe01f249f71ba4ab0b3ba8bc638c1e52beed5c9a69ebf0aaef98"
+    },
+    {
+      "file": "mt_town_pos_pref37.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref37.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:36:25 GMT",
+      "etag": "\"ae733c0092339a83ba660121329c7c15\"",
+      "bytes": 38658,
+      "sha256": "5d9cb01f45fedec7bddae183b2434e833f4d5ae3b1a20aa27a6d6dc9a4488705"
+    },
+    {
+      "file": "mt_town_pos_pref38.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref38.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:37:25 GMT",
+      "etag": "\"8ca2edc2201728750db92e39b3082c0e\"",
+      "bytes": 73116,
+      "sha256": "ac6c994752a4c44e9e67f26ba80d08a1ab54866b04bd290f2609f8a1221b3ebd"
+    },
+    {
+      "file": "mt_town_pos_pref39.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref39.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:39:09 GMT",
+      "etag": "\"225249d04d0cdb63397cccaddb81742b\"",
+      "bytes": 60597,
+      "sha256": "56af540a9c58ac7891d4bd131c511e81f5c7cda5e5ce915323952c55663b9b17"
+    },
+    {
+      "file": "mt_town_pos_pref40.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref40.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:40:13 GMT",
+      "etag": "\"9bfa5a377d8cf4dfe773fcaa25bff8b5\"",
+      "bytes": 136341,
+      "sha256": "42a662e3520314bf69127f797585ab6b06c520389dd7559202b6750b4f520f1a"
+    },
+    {
+      "file": "mt_town_pos_pref41.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref41.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:49:45 GMT",
+      "etag": "\"30a445e7447bf554042cf1a9206d23ea\"",
+      "bytes": 38595,
+      "sha256": "3be25cf0cf2a524d127337e50c441f6814be8493c760c87074311e5774d03169"
+    },
+    {
+      "file": "mt_town_pos_pref42.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref42.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:50:26 GMT",
+      "etag": "\"e64b37cb231171e15a540e2d56076134\"",
+      "bytes": 60521,
+      "sha256": "80824d195b4c780e3cf730faa8e6a4078ab962c964735f1f9995fa6a134a4178"
+    },
+    {
+      "file": "mt_town_pos_pref43.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref43.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:51:57 GMT",
+      "etag": "\"f1976ce3fb7406c6affe1b01e53b0686\"",
+      "bytes": 90969,
+      "sha256": "3c12735d8d159fee90c0e99adb6bcd198734d9995a5e32f3e136fd3f91475a70"
+    },
+    {
+      "file": "mt_town_pos_pref44.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref44.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:54:30 GMT",
+      "etag": "\"d4b8f7eafd6d099b9e0d25d27044dab1\"",
+      "bytes": 77820,
+      "sha256": "774c494d69c01c6c3ad7cc4679801e5c9c3820238e00014092c84a9d54dd9131"
+    },
+    {
+      "file": "mt_town_pos_pref45.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref45.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:55:39 GMT",
+      "etag": "\"27a5eb98ce2b1c559c97566364ac658d\"",
+      "bytes": 59734,
+      "sha256": "be5284239ac8d7a9bc04bc14c51eee0cf458a2e6028429769cc7eb67059af8f2"
+    },
+    {
+      "file": "mt_town_pos_pref46.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref46.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:56:20 GMT",
+      "etag": "\"dfc5358851f0cbb1cf4d6f1328184bc6\"",
+      "bytes": 79474,
+      "sha256": "710f8fd86524cafac87d9a53305f3d52321aaf8f0a5968e1478fccf6ad8d3af7"
+    },
+    {
+      "file": "mt_town_pos_pref47.csv.zip",
+      "url": "https://data.address-br.digital.go.jp/mt_town_pos/pref/mt_town_pos_pref47.csv.zip",
+      "lastModified": "Mon, 27 Oct 2025 10:57:29 GMT",
+      "etag": "\"f2b11f63aa3e8ab23164f287d94ccc0a\"",
+      "bytes": 25116,
+      "sha256": "3e2bfff9961e625805aee4b851534a61e554e269b3a3fb198dd1021f7d0b8c72"
+    }
+  ]
+}

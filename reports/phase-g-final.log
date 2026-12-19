@@ -1,0 +1,35 @@
+
+> @soratochi/jrevgeobin@0.1.0 verify:g
+> npm run typecheck && npm run build && npm run build:bin && node scripts/g-check.mjs
+
+
+> @soratochi/jrevgeobin@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @soratochi/jrevgeobin@0.1.0 build
+> tsc -p tsconfig.build.json
+
+
+> @soratochi/jrevgeobin@0.1.0 build:bin
+> npm run build:dev && node scripts/g-binary.mjs
+
+
+> @soratochi/jrevgeobin@0.1.0 build:dev
+> tsc
+
+{
+  out: 'data\\phase-g\\abr-DSqpMC\\national',
+  hashes: {
+    'jrevgeobin-jp-town.bin': '326594b6ab33e99bc1e968f570b5b68e6dd87726d6990904d4017f42020c7cf5',
+    'jrevgeobin-jp-town.bin.br': 'ab7d08d44e32bc777419ea0aa248695e51efd69638890f94ae37b0e3fe97930d',
+    'SOURCES.json': 'f6a5bd71ac368ac68dedcf719e24710bf95890e804ee2eb6a8d0363ba8ae2f11'
+  }
+}
+workerd/server/server\run.rs:757: debug: [ TEST ] jrev
+workerd/server/server\run.rs:764: debug: [ PASS ] jrev (74.9029ms)
+131016 0031000 139.03970365460356
+ambiguous ward
+workerd/server/server\run.rs:757: debug: [ TEST ] jrev
+workerd/server/server\run.rs:764: debug: [ PASS ] jrev (56.6098ms)
+data/phase-g/pack-YBiaim/soratochi-jrevgeobin-0.1.0.tgz 9a6cbd9206ea9717eaad404ad97d48c57c4f6e4f3a76e4d0061818811e34547b 24 files 22854 bytes

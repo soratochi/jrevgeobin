@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-19T06:34:05.174Z",
+  "node": "v22.14.0",
+  "npm": "10.9.2",
+  "workerd": "workerd 2026-12-03",
+  "sources": 48,
+  "hashes": {
+    "dist/jrevgeobin-jp-town.bin": "326594b6ab33e99bc1e968f570b5b68e6dd87726d6990904d4017f42020c7cf5",
+    "dist/jrevgeobin-jp-town.bin.br": "ab7d08d44e32bc777419ea0aa248695e51efd69638890f94ae37b0e3fe97930d",
+    "dist/SOURCES.json": "f6a5bd71ac368ac68dedcf719e24710bf95890e804ee2eb6a8d0363ba8ae2f11"
+  },
+  "dryRun": {
+    "id": "@soratochi/jrevgeobin@0.1.0",
+    "name": "@soratochi/jrevgeobin",
+    "version": "0.1.0",
+    "size": 22854,
+    "unpackedSize": 62137,
+    "shasum": "3bc6f8edde9469d6dfac6ec9a453cba26ed55881",
+    "integrity": "sha512-i3vo7+gdi31LdlB3JsMxd3UDg+582aTVuIjBWatA3J2fk+bqdXj4nrMMhJZXM9m+5q80qv9BhNWmqoOQ+wnxww==",
+    "filename": "soratochi-jrevgeobin-0.1.0.tgz",
+    "files": [
+      {
+        "path": "ATTRIBUTION.md",
+        "size": 3288,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 1066,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 7193,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/chome-parser.d.ts",
+        "size": 1431,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/chome-parser.js",
+        "size": 4910,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/crc32.d.ts",
+        "size": 251,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/crc32.js",
+        "size": 699,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/distance-lut.d.ts",
+        "size": 123,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/distance-lut.js",
+        "size": 7145,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/distance.d.ts",
+        "size": 546,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/distance.js",
+        "size": 759,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/loader.d.ts",
+        "size": 2233,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/loader.js",
+        "size": 6938,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pref.d.ts",
+        "size": 490,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pref.js",
+        "size": 2336,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/search.d.ts",
+        "size": 1069,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/search.js",
+        "size": 8607,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/semantics.d.ts",
+        "size": 1681,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/semantics.js",
+        "size": 6551,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/types.d.ts",
+        "size": 2092,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/types.js",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 368,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 114,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 2236,
+        "mode": 420
+      }
+    ],
+    "entryCount": 24,
+    "bundled": []
+  },
+  "pack": {
+    "id": "@soratochi/jrevgeobin@0.1.0",
+    "name": "@soratochi/jrevgeobin",
+    "version": "0.1.0",
+    "size": 22854,
+    "unpackedSize": 62137,
+    "shasum": "3bc6f8edde9469d6dfac6ec9a453cba26ed55881",
+    "integrity": "sha512-i3vo7+gdi31LdlB3JsMxd3UDg+582aTVuIjBWatA3J2fk+bqdXj4nrMMhJZXM9m+5q80qv9BhNWmqoOQ+wnxww==",
+    "filename": "soratochi-jrevgeobin-0.1.0.tgz",
+    "files": [
+      {
+        "path": "ATTRIBUTION.md",
+        "size": 3288,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 1066,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 7193,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/chome-parser.d.ts",
+        "size": 1431,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/chome-parser.js",
+        "size": 4910,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/crc32.d.ts",
+        "size": 251,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/crc32.js",
+        "size": 699,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/distance-lut.d.ts",
+        "size": 123,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/distance-lut.js",
+        "size": 7145,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/distance.d.ts",
+        "size": 546,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/distance.js",
+        "size": 759,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/loader.d.ts",
+        "size": 2233,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/loader.js",
+        "size": 6938,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pref.d.ts",
+        "size": 490,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/pref.js",
+        "size": 2336,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/search.d.ts",
+        "size": 1069,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/search.js",
+        "size": 8607,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/semantics.d.ts",
+        "size": 1681,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/semantics.js",
+        "size": 6551,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/types.d.ts",
+        "size": 2092,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/types.js",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 368,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 114,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 2236,
+        "mode": 420
+      }
+    ],
+    "entryCount": 24,
+    "bundled": []
+  },
+  "archive": "data/phase-g/pack-YBiaim/soratochi-jrevgeobin-0.1.0.tgz",
+  "sha256": "9a6cbd9206ea9717eaad404ad97d48c57c4f6e4f3a76e4d0061818811e34547b",
+  "checks": {
+    "nodeBuild": true,
+    "nodeInstalled": true,
+    "workerdBuild": true,
+    "workerdInstalled": true,
+    "types": true,
+    "exactAllowlist": true,
+    "offlineInstall": true,
+    "crc": true
+  }
+}

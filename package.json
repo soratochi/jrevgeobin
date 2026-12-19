@@ -1,0 +1,63 @@
+{
+  "name": "@soratochi/jrevgeobin",
+  "version": "0.1.0",
+  "description": "Offline Japanese reverse geocoder for ABR town and chome representative points",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/core/*.js",
+    "dist/core/*.d.ts",
+    "README.md",
+    "LICENSE",
+    "ATTRIBUTION.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "npm run build:dev && node --test .dev/test/*.test.js",
+    "poc:a0": "npm run build:dev && node .dev/scripts/a0-preserve-sources.js",
+    "poc:a1": "npm run build:dev && node .dev/scripts/a1-extract-and-audit.js",
+    "poc:a2": "npm run build:dev && node .dev/scripts/a2-gen-distance-lut.js",
+    "poc:a5": "npm run build:dev && node .dev/scripts/a5-run-oracle-check.js",
+    "poc:a6": "npm run build:dev && node .dev/scripts/a6-bench-and-report.js",
+    "builder": "npm run build:dev && node .dev/scripts/build-jrev.js",
+    "verify:c": "npm run build:dev && node .dev/scripts/verify-phase-c.js",
+    "typecheck:core": "tsc -p tsconfig.core.json",
+    "verify:d": "npm run build && npm run typecheck:core && npm run build:dev && node .dev/scripts/verify-phase-d.js",
+    "verify:e": "npm run build:dev && node .dev/scripts/verify-phase-e.js",
+    "verify:f": "npm run build && npm run build:dev && node scripts/verify-phase-f.mjs",
+    "build:dev": "tsc",
+    "build:bin": "npm run build:dev && node scripts/g-binary.mjs",
+    "verify:g": "npm run typecheck && npm run build && npm run build:bin && node scripts/g-check.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "^5.8.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soratochi/jrevgeobin.git"
+  },
+  "homepage": "https://github.com/soratochi/jrevgeobin#readme",
+  "bugs": {
+    "url": "https://github.com/soratochi/jrevgeobin/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

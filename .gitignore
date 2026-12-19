@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/raw/
+data/phase-f/
+.dev/
+data/phase-g/
+*.tgz
+data/
