@@ -114,7 +114,7 @@ for (const name of ["chromium", "webkit"]) {
   const path =
     name === "chromium"
       ? (process.env.CHROME ??
-        "C:/Program Files/Google/Chrome/Application/chrome.exe")
+        (process.env.ProgramFiles ? resolve(process.env.ProgramFiles, "Google/Chrome/Application/chrome.exe") : playwright.chromium.executablePath()))
       : playwright.webkit.executablePath();
   if (!existsSync(path)) {
     results[name] = { reason: "executable absent" };

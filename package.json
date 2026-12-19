@@ -1,6 +1,6 @@
 {
   "name": "@soratochi/jrevgeobin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline Japanese reverse geocoder for ABR town and chome representative points",
   "license": "MIT",
   "type": "module",

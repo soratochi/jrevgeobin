@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19T06:34:05.174Z",
+  "date": "2026-12-19T06:52:16.931Z",
   "node": "v22.14.0",
   "npm": "10.9.2",
   "workerd": "workerd 2026-12-03",
@@ -10,14 +10,14 @@
     "dist/SOURCES.json": "f6a5bd71ac368ac68dedcf719e24710bf95890e804ee2eb6a8d0363ba8ae2f11"
   },
   "dryRun": {
-    "id": "@soratochi/jrevgeobin@0.1.0",
+    "id": "@soratochi/jrevgeobin@0.1.1",
     "name": "@soratochi/jrevgeobin",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "size": 22854,
     "unpackedSize": 62137,
-    "shasum": "3bc6f8edde9469d6dfac6ec9a453cba26ed55881",
-    "integrity": "sha512-i3vo7+gdi31LdlB3JsMxd3UDg+582aTVuIjBWatA3J2fk+bqdXj4nrMMhJZXM9m+5q80qv9BhNWmqoOQ+wnxww==",
-    "filename": "soratochi-jrevgeobin-0.1.0.tgz",
+    "shasum": "ce68d75593fb5000c807e179877499b4cac27a6d",
+    "integrity": "sha512-Qr4aUeHk+e1ILgMAoW5PwiStSJLmp5O8szlc4TpUCHwAWmEyL2yDJ1c4+O1IspS67+7Ba/16u+01afmYjpmWQg==",
+    "filename": "soratochi-jrevgeobin-0.1.1.tgz",
     "files": [
       {
         "path": "ATTRIBUTION.md",
@@ -144,14 +144,14 @@
     "bundled": []
   },
   "pack": {
-    "id": "@soratochi/jrevgeobin@0.1.0",
+    "id": "@soratochi/jrevgeobin@0.1.1",
     "name": "@soratochi/jrevgeobin",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "size": 22854,
     "unpackedSize": 62137,
-    "shasum": "3bc6f8edde9469d6dfac6ec9a453cba26ed55881",
-    "integrity": "sha512-i3vo7+gdi31LdlB3JsMxd3UDg+582aTVuIjBWatA3J2fk+bqdXj4nrMMhJZXM9m+5q80qv9BhNWmqoOQ+wnxww==",
-    "filename": "soratochi-jrevgeobin-0.1.0.tgz",
+    "shasum": "ce68d75593fb5000c807e179877499b4cac27a6d",
+    "integrity": "sha512-Qr4aUeHk+e1ILgMAoW5PwiStSJLmp5O8szlc4TpUCHwAWmEyL2yDJ1c4+O1IspS67+7Ba/16u+01afmYjpmWQg==",
+    "filename": "soratochi-jrevgeobin-0.1.1.tgz",
     "files": [
       {
         "path": "ATTRIBUTION.md",
@@ -277,8 +277,8 @@
     "entryCount": 24,
     "bundled": []
   },
-  "archive": "data/phase-g/pack-YBiaim/soratochi-jrevgeobin-0.1.0.tgz",
-  "sha256": "9a6cbd9206ea9717eaad404ad97d48c57c4f6e4f3a76e4d0061818811e34547b",
+  "archive": "data/phase-g/pack-WAPUy7/soratochi-jrevgeobin-0.1.1.tgz",
+  "sha256": "ad969d803999043f922de1b27e513c0f7d0141fad5f6036eeb1f5ae22012a03a",
   "checks": {
     "nodeBuild": true,
     "nodeInstalled": true,

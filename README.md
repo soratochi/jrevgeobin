@@ -6,7 +6,7 @@ JREV v1.0 / 基準日 20261212 / 47 都道府県 / 183,387 点。実行時の依
 
 ## コードと辞書の準備
 
-npm パッケージに辞書は含まれません。[v0.1.0 の辞書ダウンロード](https://github.com/soratochi/jrevgeobin/releases/tag/v0.1.0) から必要なファイルを取得してください。npm 版は `npm install @soratochi/jrevgeobin` で導入できます。ソースからは下記の再現ビルドで両方を用意できます。別プロジェクトでローカル版を試すには `npm pack` で生成したファイルを `npm install ./soratochi-jrevgeobin-0.1.0.tgz` で導入し、次の例では辞書を作業ディレクトリに配置してください。
+npm パッケージに辞書は含まれません。[v0.1.1 の辞書ダウンロード](https://github.com/soratochi/jrevgeobin/releases/tag/v0.1.1) から必要なファイルを取得してください。npm 版は `npm install @soratochi/jrevgeobin` で導入できます。ソースからは下記の再現ビルドで両方を用意できます。別プロジェクトでローカル版を試すには `npm pack` で生成したファイルを `npm install ./soratochi-jrevgeobin-0.1.1.tgz` で導入し、次の例では辞書を作業ディレクトリに配置してください。
 
 | 別配布ファイル | 内容 |
 |---|---|
