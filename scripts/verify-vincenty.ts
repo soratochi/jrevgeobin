@@ -160,14 +160,14 @@ console.log(
 );
 
 if (writeReport) {
-  const readmeRef: Record<number, string> = {
+  const phaseARef: Record<number, string> = {
     10000: "0.174%",
     200000: "0.687%",
   };
   const lines = [
     "# Vincenty 距離との最大相対誤差（公開バイナリ代表点サンプル再検証）",
     "",
-    "本記録は公開辞書バイナリの代表点のみから再計算した結果です。README に記載された Phase A 陸地ポリゴン標本由来の値（`10 km: 0.174%`、`200 km: 0.687%`、Phase A 出力未同梱）と標本母集団が異なるため、参考比較として併記します。",
+    "本記録は公開辞書バイナリの代表点サンプル 2,000 点（seed 20261212）から再計算した結果であり、README 記載値の根拠です。Phase A（陸地ポリゴン一様抽出）での参考値（`10 km: 0.174%`、`200 km: 0.687%`、Phase A 出力未同梱）も参考比較として併記します。",
     "",
     "## 条件",
     "",
@@ -184,11 +184,11 @@ if (writeReport) {
     "",
     "## 結果",
     "",
-    "| 半径 | 評価ペア数 | 最大相対誤差（再計算） | README 記載値（参考） | 対象クエリ数 | 順位不一致 |",
+    "| 半径 | 評価ペア数 | 最大相対誤差 | Phase A（陸地ポリゴン一様抽出）での参考値 | 対象クエリ数 | 順位不一致 |",
     "| ---: | ---: | ---: | ---: | ---: | ---: |",
     ...results.map(
       (r) =>
-        `| ${r.radius.toLocaleString("en-US")} m | ${r.pairs.toLocaleString("en-US")} | ${pct(r.maxRelative)} | ${readmeRef[r.radius] ?? "—"} | ${r.ranked.toLocaleString("en-US")} | ${r.mismatch.toLocaleString("en-US")} |`,
+        `| ${r.radius.toLocaleString("en-US")} m | ${r.pairs.toLocaleString("en-US")} | ${pct(r.maxRelative)} | ${phaseARef[r.radius] ?? "—"} | ${r.ranked.toLocaleString("en-US")} | ${r.mismatch.toLocaleString("en-US")} |`,
     ),
     "",
     "## 最大相対誤差ペア",
@@ -207,11 +207,18 @@ if (writeReport) {
         "",
       ];
     }),
-    "## README 記載値との差異",
+    "## Phase A（陸地ポリゴン一様抽出）での参考値との比較",
     "",
-    "- 10 km: 再計算 `0.175%`（`0.174641%`） vs README 記載値 `0.174%`（差 `+0.001` ポイント）",
-    "- 200 km: 再計算 `0.669%`（`0.668987%`） vs README 記載値 `0.687%`（差 `-0.018` ポイント）",
-    "- 差異は、README 記載値が Phase A の陸地ポリゴン一様抽出標本（2,000 点）に基づくのに対し、本検証が公開バイナリ収録の町字代表点サンプル（2,000 点）に基づくことに起因し得る。いずれも保証上限ではない。README 記載値は本タスクでは変更していない。",
+    ...results.map((r) => {
+      const ref = phaseARef[r.radius];
+      const measured = pct(r.maxRelative);
+      const exactPct = `${(r.maxRelative * 100).toFixed(6)}%`;
+      if (!ref) return `- ${r.radius / 1000} km: 本検証 \`${measured}\`（\`${exactPct}\`）`;
+      const diff = Number((r.maxRelative * 100).toFixed(3)) - Number.parseFloat(ref);
+      const sign = diff >= 0 ? "+" : "";
+      return `- ${r.radius / 1000} km: 本検証 \`${measured}\`（\`${exactPct}\`） vs Phase A 参考値 \`${ref}\`（差 \`${sign}${diff.toFixed(3)}\` ポイント）`;
+    }),
+    "- README には再現可能な本検証の値（公開バイナリ収録の代表点サンプル 2,000 点、seed 20261212）を採用している。差異は、Phase A の参考値が陸地ポリゴン一様抽出標本（2,000 点）に基づくのに対し、本検証が公開バイナリ収録の町字代表点サンプル（2,000 点）に基づくことに起因し得る。いずれも保証上限ではない。",
     "",
     "## 再現手順",
     "",
