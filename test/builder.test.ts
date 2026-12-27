@@ -143,4 +143,34 @@ test("manifest hashes, JST, national guard and isolated output", (t) => {
     JSON.stringify({ ...manifest, dataDate: 20261211 }),
   );
   assert.throws(() => readManifest(sources), /JST/);
+  fs.writeFileSync(
+    sources,
+    JSON.stringify({
+      files: [{ ...manifest.files[0]!, lastModified: "2026-12-11T15:40:48" }],
+    }),
+  );
+  assert.throws(() => readManifest(sources), /timezone/);
+  fs.writeFileSync(
+    sources,
+    JSON.stringify({
+      files: [
+        { ...manifest.files[0]!, lastModified: "2026-12-12T00:40:48+09:00" },
+      ],
+    }),
+  );
+  assert.equal(readManifest(sources).dataDate, date);
+  fs.writeFileSync(
+    sources,
+    JSON.stringify({
+      files: [{ ...manifest.files[0]!, lastModified: "2026-12-11T15:40:48Z" }],
+    }),
+  );
+  assert.equal(readManifest(sources).dataDate, date);
+  fs.writeFileSync(
+    sources,
+    JSON.stringify({
+      files: [{ ...manifest.files[0]!, lastModified: "not-a-dateZ" }],
+    }),
+  );
+  assert.throws(() => readManifest(sources), /invalid lastModified/);
 });

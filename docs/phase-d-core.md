@@ -3,7 +3,7 @@
 [公開エントリポイント](../src/index.ts) と [公開型](../src/core/types.ts) を利用する。ESM パッケージの公開パスはルートのみ。JS の named export は createReverseGeocoder と formatMachiazaId。検索インスタンスが公開するのは metadata、lookup、lookupInto のみ。リング上限は 6 に固定し、計測時の変更は内部の Search に限定する。公開初期化オプションは verifyChecksum（既定 false）。
 
 ```js
-import { createReverseGeocoder, formatMachiazaId } from "./dist/src/index.js";
+import { createReverseGeocoder, formatMachiazaId } from "./dist/index.js";
 
 const g = createReverseGeocoder(bytes, { verifyChecksum: true });
 const { candidates, ...summary } = g.lookup(35.68, 139.76);
@@ -33,6 +33,6 @@ lookup は毎回新しい固定キー順の結果と候補を作る。lookupInto
 |npm run verify:d|Node 型なしのコア検査、ビルド、公開パス、依存制約、全国メモリ比較|
 |workerd test test/workerd.capnp|ビルド済み ESM と Phase C 全国バイナリを使い、Node 互換フラグなしで検索|
 
-初回は [Phase A](../PHASE_A.md) の data/points.json と data/jrev.bin.br、[Phase C](phase-c-builder.md) の data/phase-c/jrev.bin を用意する。verify:d は [変更前の 3 標本](../reports/phase-d-before.jsonl) を比較基準にし、変更後を各モード 3 回、別プロセスで測り直す。メモリ差は展開後から初期化後まで、両時点で GC を実行する。追加で同一インスタンスに 200 km・曖昧幅 50 km・K=16 を 100 回入力した後の差も記録する。
+初回は Phase A（記録・未同梱）の data/points.json と data/jrev.bin.br、[Phase C](phase-c-builder.md) の data/phase-c/jrev.bin を用意する。verify:d は変更前の 3 標本（`reports/phase-d-before.jsonl`、未同梱）を比較基準にし、変更後を各モード 3 回、別プロセスで測り直す。メモリ差は展開後から初期化後まで、両時点で GC を実行する。追加で同一インスタンスに 200 km・曖昧幅 50 km・K=16 を 100 回入力した後の差も記録する。
 
-[メモリ比較](../reports/phase-d-memory.json)・[テストログ](../reports/phase-d-test.log)・[workerd 実行ログ](../reports/phase-d-workerd.log)
+検証出力（`reports/phase-d-memory.json`、`reports/phase-d-test.log`、`reports/phase-d-workerd.log`）はいずれも未同梱。

@@ -1,6 +1,6 @@
 {
   "name": "@soratochi/jrevgeobin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offline Japanese reverse geocoder for ABR town and chome representative points",
   "license": "MIT",
   "type": "module",
@@ -28,6 +28,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "test": "npm run build:dev && node --test .dev/test/*.test.js",
+    "test:national": "npm run build:dev && node --test .dev/test/national/*.test.js",
     "poc:a0": "npm run build:dev && node .dev/scripts/a0-preserve-sources.js",
     "poc:a1": "npm run build:dev && node .dev/scripts/a1-extract-and-audit.js",
     "poc:a2": "npm run build:dev && node .dev/scripts/a2-gen-distance-lut.js",

@@ -27,11 +27,12 @@ export function readManifest(filename: string) {
     m.files.find((f) => f.file === "mt_town_all.csv.zip") ??
     (m.files.length === 1 ? m.files[0] : undefined);
   if (master?.lastModified) {
+    if (!/(?:GMT|UTC|Z|[+-]\d{2}:?\d{2})$/i.test(master.lastModified.trim()))
+      throw Error("lastModified requires explicit timezone");
+    const ms = Date.parse(master.lastModified);
+    if (!Number.isFinite(ms)) throw Error("invalid lastModified");
     const date = Number(
-      new Date(Date.parse(master.lastModified) + 9 * 3600000)
-        .toISOString()
-        .slice(0, 10)
-        .replaceAll("-", ""),
+      new Date(ms + 9 * 3600000).toISOString().slice(0, 10).replaceAll("-", ""),
     );
     if (m.dataDate !== undefined && m.dataDate !== date)
       throw Error("JST dataDate mismatch");

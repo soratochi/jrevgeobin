@@ -93,22 +93,23 @@ export class Search extends Engine {
     }
   }
 
-  private tied(distance: number) {
+  private tied(distance: number, best: number) {
     return (
       distance <= this.limit &&
       (this.margin === 0
         ? distance === this.ds[0]
-        : Math.sqrt(distance) * this.km - Math.sqrt(this.ds[0]!) * this.km <=
-          this.margin)
+        : Math.sqrt(distance) * this.km - best <= this.margin)
     );
   }
   protected commonLevel() {
-    this.truncated = this.tied(this.nextDistance);
-    if (!this.truncated && (this.size < 2 || !this.tied(this.ds[1]!))) return 5;
-    if (this.tied(this.outsidePref)) return 0;
-    if (this.tied(this.outsideCity)) return 1;
-    if (this.tied(this.outsideMuni)) return 2;
-    return this.tied(this.outsideTown) ? 3 : 4;
+    const best = this.margin === 0 ? 0 : Math.sqrt(this.ds[0]!) * this.km;
+    this.truncated = this.tied(this.nextDistance, best);
+    if (!this.truncated && (this.size < 2 || !this.tied(this.ds[1]!, best)))
+      return 5;
+    if (this.tied(this.outsidePref, best)) return 0;
+    if (this.tied(this.outsideCity, best)) return 1;
+    if (this.tied(this.outsideMuni, best)) return 2;
+    return this.tied(this.outsideTown, best) ? 3 : 4;
   }
   private point(i: number, y: number, x: number) {
     const packed = this.c.coord[i]!,
