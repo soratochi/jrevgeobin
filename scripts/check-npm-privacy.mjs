@@ -37,8 +37,9 @@ function manifest(d) {
   check(d);
 }
 if (process.argv.includes("--public")) {
-  const url = "https://registry.npmjs.org/" + name.replace("/", "%2f");
-  for (const suffix of ["", "/latest", "/" + version]) {
+  const url =
+    "https://registry.npmjs.org/" + encodeURIComponent(name);
+  for (const suffix of ["", "/latest", "/" + encodeURIComponent(version)]) {
     const r = await fetch(url + suffix);
     assert.equal(r.status, 200);
     const d = await r.json();
