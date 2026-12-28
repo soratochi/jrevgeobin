@@ -184,3 +184,45 @@ test("accept a genuine foreign ArrayBuffer but reject a spoofed brand", () => {
   const fake = Object.create(ArrayBuffer.prototype);
   assert.throws(() => api.createReverseGeocoder(fake), TypeError);
 });
+test("lazy chome labels cover suffix types 1/2/3, sentinel 0xFFFE, and margin parity", () => {
+  const d = fixture(4);
+  d.towns[0]!.s = 1; // 丁目
+  d.towns[1]!.s = 2; // 丁
+  d.towns[2]!.s = 3; // 地割
+  d.towns[3]!.s = 1; // sentinel 0xFFFE inside suffixType 1
+  const coords = [
+    [35000000, 135760000, 0, 1],
+    [35000000, 135760300, 1, 2],
+    [35000000, 135760600, 2, 3],
+    [35000000, 135760900, 3, 0xfffe],
+  ] as const;
+  coords.forEach(([y, x, o, c], i) => {
+    Object.assign(d.points[i]!, { y, x, o, c, id: i + 1 });
+  });
+  const bytes = build(d).bytes;
+  const g = api.createReverseGeocoder(bytes);
+  const oracle = new Oracle(load(bytes), d);
+  const out = { ...blank };
+  const expectedLabels = ["1丁目", "2丁", "第3地割", null] as const;
+  for (let i = 0; i < coords.length; i++) {
+    const [y, x] = coords[i]!;
+    const r = g.lookup(y / 1e6, x / 1e6);
+    assert.equal(r.chome, expectedLabels[i]);
+    assert.equal(r.matchLevel, i === 3 ? "oaza" : "chome");
+    assert.deepEqual(r, oracle.lookup(y / 1e6, x / 1e6));
+    g.lookupInto(y / 1e6, x / 1e6, out);
+    assert.equal(out.chome, expectedLabels[i]);
+    assert.equal(out.matchLevel, i === 3 ? "oaza" : "chome");
+    assert.deepEqual(out, oracle.lookupInto(y / 1e6, x / 1e6, { ...blank }));
+  }
+  for (const ambiguityMarginMeters of [0, 25, 50, 100])
+    for (const maxCandidates of [1, 3, 16]) {
+      const opts = { ambiguityMarginMeters, maxCandidates };
+      const r = g.lookup(35.0, 135.76045, opts);
+      assert.deepEqual(r, oracle.lookup(35.0, 135.76045, opts));
+      assert.deepEqual(
+        g.lookupInto(35.0, 135.76045, out, opts),
+        oracle.lookupInto(35.0, 135.76045, { ...blank }, opts),
+      );
+    }
+});

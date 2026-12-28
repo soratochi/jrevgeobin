@@ -33,6 +33,15 @@ export abstract class Engine implements ReverseGeocoder {
     return this.towns[i]!;
   }
   private readonly labels = new Map<number, string>();
+  private chomeLabel(s: number, num: number): string {
+    const key = s * 65536 + num;
+    let label = this.labels.get(key);
+    if (label === undefined) {
+      label = formatChomeLabel(s, num);
+      this.labels.set(key, label);
+    }
+    return label;
+  }
   protected y = 0;
   x = 0;
   w = 0;
@@ -59,14 +68,6 @@ export abstract class Engine implements ReverseGeocoder {
       );
     this.names = Array.from(c.mn, decode);
     this.codes = Array.from(c.lg, formatLgCode6);
-    const n = c.coord.length;
-    for (let i = 0; i < n; i++) {
-      const num = c.num[i]!,
-        s = c.suffix[c.town[i]!]!,
-        key = s * 65536 + num;
-      if (num < 65534 && !this.labels.has(key))
-        this.labels.set(key, formatChomeLabel(s, num));
-    }
   }
   protected cmp(i: number, j: number) {
     const c = this.c,
@@ -99,7 +100,7 @@ export abstract class Engine implements ReverseGeocoder {
       muni: this.names[city]!,
       ward: city === m ? null : this.names[m]!,
       oaza: this.town(o),
-      chome: num >= 65534 ? null : this.labels.get(c.suffix[o]! * 65536 + num)!,
+      chome: num >= 65534 ? null : this.chomeLabel(c.suffix[o]!, num),
       lgCode: this.codes[m]!,
       machiazaId: c.id[i]!,
       repLat: this.topY[rank]! / 1e6,
@@ -224,7 +225,7 @@ export abstract class Engine implements ReverseGeocoder {
     if (level === 5) {
       const num = c.num[first]!;
       if (num < 65534) {
-        out.chome = this.labels.get(c.suffix[o]! * 65536 + num)!;
+        out.chome = this.chomeLabel(c.suffix[o]!, num);
         out.matchLevel = "chome";
       }
       out.machiazaId = c.id[first]!;

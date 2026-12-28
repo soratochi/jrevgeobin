@@ -1,4 +1,4 @@
-# JRevGeoBin 1.0 公開 API ベンチマーク
+# JREV v1.0 形式 / @soratochi/jrevgeobin 0.1.x 公開 API ベンチマーク
 
 **受入 5 項目と追加の p99 条件に合格。** 全国人口混合の lookup は平均 1.971 µs、p99 5.400 µs、毎秒 628,876 件。市区町村境 50 m 以内では第 1 候補の市区町村・行政区一致率が 48.28%。区域の確定には利用できない。
 
@@ -187,7 +187,7 @@ python -m pip install --target data/phase-f/lib --only-binary=:all: shapely==2.1
 npm run verify:f
 ~~~
 
-既存の ../mlit-mcp-worker/node_modules（esbuild 0.28.2、workerd）と ../map-lib-benchmark/node_modules/playwright-core（1.65.2）およびローカル Chrome を検証時のみ使用。環境変数 F_TOOLS、WORKERD、F_PLAYWRIGHT、CHROME、PYTHON で変更可能。JGeoBin は読み取り専用。参照入力と 5 回分の試行値、団体別内訳は [生メトリクス](../reports/phase-f-metrics.json) に記録。
+既存の ../mlit-mcp-worker/node_modules（esbuild 0.28.2、workerd）と ../map-lib-benchmark/node_modules/playwright-core（1.65.2）およびローカル Chrome を検証時のみ使用。環境変数 F_TOOLS、WORKERD、F_PLAYWRIGHT、CHROME、PYTHON で変更可能。JGeoBin は読み取り専用。参照入力と 5 回分の試行値、団体別内訳の生メトリクス（`reports/phase-f-metrics.json`）はローカル検証出力のためリポジトリ未同梱。同梱済みの検証資料は [phase-f-tradeoff.svg](../reports/phase-f-tradeoff.svg)、[phase-e-summary.md](../reports/phase-e-summary.md)、[vincenty-error-summary.md](../reports/vincenty-error-summary.md) を参照。
 
 | 入力 | SHA-256 |
 | --- | --- |
@@ -207,3 +207,20 @@ npm run verify:f
 | dense.bin | 273872bd8e47a4c201c9f268ee7bbd918eb437524e00ac6f345d6053145c8376 |
 | offshore.bin | 5bf316138bb79b9796c67deb7dfc9c9839e23ea23758f9f436c33e127225a7ef |
 | forward.bin | fc9029882aac10fe7891140d98607e88a025973173a7ae46ce020b829adca694 |
+
+## 10. 最適化候補の検討記録（v0.1.2）
+
+以下は `v0.1.1` 公開バイナリ（`jrevgeobin-jp-town.bin`、SHA-256 `326594b6...`）を用い、**Linux x64 / Intel Xeon Platinum 8581C (4コア) / Node.js v22.23.5** で実施した `0.1.2` 向け再評価の実測記録です。第 1〜9 節の Windows x64 / Node.js v22.14.0 測定値とは別環境です。
+
+### 採用・実装（v0.1.2）
+
+- **候補 2: 丁目ラベルの一括生成の遅延キャッシュ化（採用）** — `Engine` コンストラクタの全 183,387 点走査を廃止し、大字名キャッシュ（`town`）と同じ遅延キャッシュ（`chomeLabel`）へ変更。独立プロセス 9 回中央値（GC 明示、`0.1.1` → `0.1.2` ビルド比較）で `ctor` が **CRC off: 9.069 → 1.954 ms（-78.5%）、CRC on: 8.845 → 1.872 ms（-78.8%）**、初期化合計が **CRC off: 38.127 → 31.268 ms（-18.0%）、CRC on: 52.656 → 47.607 ms（-9.6%）** に短縮し、`heapUsed` 増分も約 3.6 KiB 減少。
+- **候補 4: 曖昧さ判定（`margin > 0` 時）の平方根計算の共通化（単純キャッシュ版のみ採用）** — `commonLevel()` 内で `best = this.margin === 0 ? 0 : Math.sqrt(this.ds[0]!) * this.km` を 1 回だけ計算して `tied()` へ渡す形に変更（式変形なし）。`0.1.1` vs `0.1.2` の完全一致比較（`dense` / `repJitter` 各 5,000 点 × `margin` 0/25/50/100 × `maxCandidates` 1/3/16、計 240,000 呼出）で不一致 0 件。5 回交互ペア A/B（50,000 件ずつ、全チェックサム一致）では `dense_lookup_m0: 1.535 → 1.512 µs (-1.53%)`、`dense_into_m0: 1.448 → 1.388 µs (-4.13%)`、`dense_into_m50: 2.110 → 2.028 µs (-3.91%)`、`dense_into_m100: 2.802 → 2.904 µs (+3.67%)`、`rep_lookup_m0: 1.311 → 1.309 µs (-0.13%)`、`rep_into_m0: 1.216 → 1.099 µs (-9.63%)`、`rep_into_m50: 1.252 → 1.227 µs (-2.01%)`。
+
+### 不採用（未実装）
+
+- **候補 1: 検索リング上限 `cap` の選び直し（不採用）** — 既定 10 km の必要リング数は全 260 緯度帯中「南 61 帯 = 4、中緯度 180 帯 = 5、北海道北部 19 帯 = 6」であり、全帯 `fallback === 0` を契約テストで保証している。実測（`v0.1.1`、`lookupInto` 5 周中央値）で代表点近傍 `repJitter` 10 km（10 万件）は `cap=3..6` すべて `1.122〜1.154 µs` で差がなく、北海道北部 10 km 疎地・海上（44.1〜45.95°N、2 万件）では `cap=6: 1.860 µs (fallback 0%)` に対し `cap=5: 3.113 µs (13.4%)`、`cap=4: 10.025 µs (81.8%)`、`cap=3: 10.190 µs (84.1%)` と 1.7〜5.5 倍悪化するため不採用。
+- **候補 3: 緯度帯ごとのリング換算値の事前計算（不採用）** — `requiredRingsForRadius` は 1 クエリあたり 1 回のみ呼ばれる。関数単体実測（10 万回 × 7 周中央値）では `16.60 → 6.07 ns/call` に短縮するが、検索全体（5 回交互ペア A/B、5 万件 `lookupInto`）は `dense: 1.431 → 1.413 µs (-1.24%)`、`repJitter: 1.124 → 1.134 µs (+0.82%)` とノイズ範囲に留まるため不採用。
+- **候補 5: フォールバック時のブロック整列の見直し（不採用）** — 既定 10 km 範囲内クエリではフォールバック発生率 0%。200 km 時の有効 L1 ブロック総数も全国 423 個に留まる。挿入ソート vs O(count) 最小ヒープ＋逐次 pop の 5 回交互ペア A/B では、沖合 200 km で `11.465 → 11.224 µs (-2.10%)`、関東沖 10–50 km / 200 km で `31.067 → 31.466 µs (+1.28%)`、本州中央 200 km + margin 50 km で `467.052 → 466.518 µs (-0.11%)` と優位性がなく、コード複雑化に見合わないため不採用。
+
+（人口混合 `mix.bin`・`forward.bin`・Windows x64・workerd・ブラウザ上での候補 1〜5 計測は依存データ・実行環境不在のため未測定。）

@@ -251,9 +251,9 @@ const readJSON = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 async function auditPublic(pkg) {
   const url =
     "https://registry.npmjs.org/" +
-    pkg.name.replace("/", "%2f") +
+    encodeURIComponent(pkg.name) +
     "/" +
-    pkg.version;
+    encodeURIComponent(pkg.version);
   for (let i = 0; i < 24; i++) {
     const r = await fetch(url);
     if (r.status === 404) {
@@ -337,7 +337,7 @@ async function main() {
       manifest(pkg);
       const dir = fs.mkdtempSync(join(tmpdir(), "soratochi-pack-"));
       try {
-        const [info] = JSON.parse(
+        const packed = JSON.parse(
           execFileSync(
             process.execPath,
             [
@@ -353,6 +353,9 @@ async function main() {
             opts,
           ),
         );
+        const info = Array.isArray(packed)
+          ? packed[0]
+          : Object.values(packed)[0];
         if (!info.files.some((f) => f.path.startsWith("dist/")))
           refuse("build first");
         bytes(fs.readFileSync(join(dir, basename(info.filename))));

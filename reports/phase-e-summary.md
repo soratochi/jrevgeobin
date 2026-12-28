@@ -192,4 +192,4 @@ npm run verify:e（ビルド時間を除く）。開始 2026-12-19T01:48:35.905Z
 | data/phase-c/manifest.json | 180eaf45b298e8b67e94ffdf76b23539d336c4ea3564364bcb2fd39544c201f9 |
 | ../jgeobin/dist/index.js | 945069412c376845a178019fb7192b43c8d7066f6bf288f2b7d447ff88009221 |
 
-詳細は [集計 JSON](phase-e-metrics.json)、[正引き](phase-e-forward.json)、[通常テスト](phase-e-test.log) を参照。
+詳細ファイル（`reports/phase-e-metrics.json`、`reports/phase-e-forward.json`、`reports/phase-e-test.log`）はローカル検証出力のためリポジトリ未同梱。

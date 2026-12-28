@@ -13,7 +13,7 @@ npm run verify:c
 npm test
 ```
 
-verify:c は毎回 data/phase-c-check-* に独立した作業場所を作る。A と B の各プロセスで CSV 展開からやり直し、全出力のハッシュを比較する。保全した data/SOURCES.json の 48 件、CRC、Brotli 展開、Phase B の 20261212 固定ハッシュも照合する。[検証記録](../reports/phase-c-reproducibility.json) に各パスとハッシュを残す。異なる基準日のビルドには通常 CLI を使う。
+verify:c は毎回 data/phase-c-check-* に独立した作業場所を作る。A と B の各プロセスで CSV 展開からやり直し、全出力のハッシュを比較する。保全した data/SOURCES.json の 48 件、CRC、Brotli 展開、Phase B の 20261212 固定ハッシュも照合する。検証記録（reports/phase-c-reproducibility.json、未同梱。公開版の再現記録は [phase-g-reproducibility.json](../reports/phase-g-reproducibility.json) を参照）に各パスとハッシュを残す。異なる基準日のビルドには通常 CLI を使う。
 
 |オプション|既定|役割|
 |---|---|---|
@@ -42,4 +42,4 @@ verify:c は毎回 data/phase-c-check-* に独立した作業場所を作る。A
 |audit.md、audit.json|自治体別欠損、合成のみの自治体、同一座標の全組、承認済み衝突と集計|
 |missing-slots.json|座標欠損スロット全件。machiazaId が 0 のものは合成との重複|
 
-[集計](../reports/phase-c-audit.md) の noCoord は合成との共通分を含む。実在スロットの欠損は realMissing で確認する。全欠損自治体数 allMissing は集約対象 0 件の自治体を含む。合成点だけに座標がある自治体は syntheticOnly に分けている。
+ビルダー集計（`reports/phase-c-audit.md`、未同梱）の noCoord は合成との共通分を含む。実在スロットの欠損は realMissing で確認する。全欠損自治体数 allMissing は集約対象 0 件の自治体を含む。合成点だけに座標がある自治体は syntheticOnly に分けている。

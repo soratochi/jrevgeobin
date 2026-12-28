@@ -72,6 +72,24 @@ try {
   fs.writeFileSync(clean, JSON.stringify([secret]));
   reject("push", remote, "main");
   run(true, process.execPath, guard, "publish");
+  const checkNpm = fileURLToPath(
+    new URL("../../scripts/check-npm-privacy.mjs", import.meta.url),
+  );
+  for (const file of [guard, checkNpm]) {
+    const src = fs.readFileSync(file, "utf8");
+    assert(
+      !/\.replace\(\s*["']\/["']\s*,\s*["']%2f["']\s*\)/i.test(src),
+      `incomplete slash sanitization in ${file}`,
+    );
+    assert(
+      src.includes("encodeURIComponent("),
+      `missing encodeURIComponent in ${file}`,
+    );
+  }
+  assert.equal(
+    encodeURIComponent("@soratochi/jrevgeobin/extra"),
+    "%40soratochi%2Fjrevgeobin%2Fextra",
+  );
   console.log("Privacy fixtures passed");
 } finally {
   fs.rmSync(home, { recursive: true, force: true });

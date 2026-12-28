@@ -48,35 +48,6 @@ export const PREF_NAMES: readonly string[] = [
   "沖縄県",
 ];
 
-/** 先頭1文字ごとの都道府県インデックス一覧（高速先頭一致用） */
-const PREF_BY_FIRST_CHAR = new Map<number, number[]>();
-for (let i = 0; i < PREF_NAMES.length; i++) {
-  const name = PREF_NAMES[i]!;
-  const c0 = name.charCodeAt(0);
-  let list = PREF_BY_FIRST_CHAR.get(c0);
-  if (list === undefined) {
-    list = [];
-    PREF_BY_FIRST_CHAR.set(c0, list);
-  }
-  list.push(i);
-}
-
-/**
- * 入力文字列の pos 位置から都道府県名に前方一致するかを判定する。
- * 見つからない場合は -1 を返す。
- */
-export function matchPrefecture(input: string, pos: number): number {
-  if (pos < 0 || pos >= input.length) return -1;
-  const list = PREF_BY_FIRST_CHAR.get(input.charCodeAt(pos));
-  if (list === undefined) return -1;
-  for (let i = 0; i < list.length; i++) {
-    const prefIdx = list[i]!;
-    const name = PREF_NAMES[prefIdx]!;
-    if (input.startsWith(name, pos)) return prefIdx;
-  }
-  return -1;
-}
-
 /**
  * JIS X 0402 上位5桁整数（例: 13101）から検査数字付き 6 桁団体コード文字列（例: "131016"）を生成する。
  */

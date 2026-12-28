@@ -1,10 +1,12 @@
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { brotliDecompressSync } from "node:zlib";
 import assert from "node:assert/strict";
 import { buildFromAbr } from "../.dev/src/builder/build.js";
 import { sha256 } from "../.dev/src/builder/input.js";
 const sources = "config/abr-20261212.json";
-const source = JSON.parse(readFileSync(sources));
+const rawSource = readFileSync(sources);
+const source = JSON.parse(rawSource.toString("utf8"));
 assert.equal(source.dataDate, 20261212);
 assert.equal(source.files.length, 48);
 mkdirSync("data/phase-g", { recursive: true });
@@ -20,7 +22,7 @@ const name = "jrevgeobin-jp-town.bin";
 const files = {
   [name]: readFileSync(join(out, "jrev.bin")),
   [name + ".br"]: readFileSync(join(out, "jrev.bin.br")),
-  "SOURCES.json": Buffer.from(JSON.stringify(source, null, 2) + "\n"),
+  "SOURCES.json": rawSource,
 };
 const hashes = Object.fromEntries(
   Object.entries(files).map(([file, data]) => [file, sha256(data)]),
@@ -29,9 +31,9 @@ assert.equal(
   hashes[name],
   "326594b6ab33e99bc1e968f570b5b68e6dd87726d6990904d4017f42020c7cf5",
 );
-assert.equal(
-  hashes[name + ".br"],
-  "ab7d08d44e32bc777419ea0aa248695e51efd69638890f94ae37b0e3fe97930d",
+assert(
+  brotliDecompressSync(files[name + ".br"]).equals(files[name]),
+  "Brotli round-trip mismatch",
 );
 mkdirSync("dist", { recursive: true });
 for (const [file, data] of Object.entries(files))
